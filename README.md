@@ -2,7 +2,7 @@
 
 A focused to-do app for macOS.
 
-> **Status:** Planning — the product requirements are being written in [`docs/PRD.md`](docs/PRD.md). No app code yet.
+> **Status:** Planning — see the product requirements in [`docs/PRD.md`](docs/PRD.md). No app code yet.
 
 ## Repository layout
 
