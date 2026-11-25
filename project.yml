@@ -1,0 +1,54 @@
+name: TodoFocus
+options:
+  bundleIdPrefix: dev.todofocus
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+targets:
+  TodoFocus:
+    type: application
+    platform: macOS
+    sources:
+      - TodoFocus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.todofocus.TodoFocus
+        PRODUCT_NAME: Todo Focus
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Todo Focus
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: TodoFocus/Resources/TodoFocus.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+  TodoFocusTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - TodoFocusTests
+    dependencies:
+      - target: TodoFocus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.todofocus.TodoFocusTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Todo Focus.app/Contents/MacOS/Todo Focus"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  TodoFocus:
+    build:
+      targets:
+        TodoFocus: all
+        TodoFocusTests: [test]
+    test:
+      targets:
+        - TodoFocusTests

@@ -1,0 +1,496 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1C6ED1660909E17AEE1F56F6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A52F9F4C26B190530B0618D /* SettingsView.swift */; };
+		2D138E66A69C3EC45D5AF4A4 /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1BF39E77880B22E9118821B /* TaskItem.swift */; };
+		3149DB42012F216C280BFF16 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45291FE13808DB9E3E571E3F /* ContentView.swift */; };
+		4BB2B274919A210E4B9B5543 /* TodoFocusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09C862E8A67C64254AA0FAFD /* TodoFocusApp.swift */; };
+		5C7D37FBF169C3D752875045 /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5016E63CFC1786014C86A3 /* TaskStore.swift */; };
+		6044ABF163655ADF69C7A880 /* MenuBarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3814D77FA490718E0F3A018D /* MenuBarContent.swift */; };
+		9F7ADA1D64B0D6D0D5374894 /* TodoFocusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2570EF4B51072FFE563530A /* TodoFocusTests.swift */; };
+		B1D170FF4F65EE6937C7199F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CA6D9A635407C31B8F77CE1 /* Assets.xcassets */; };
+		DE231CF91315F7EFE016F521 /* MenuBarTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1254562B8AC8B25D5E6BE45F /* MenuBarTitle.swift */; };
+		EAC3F932E040437CF9BD66C3 /* TaskList.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37186184547C7A18512D236 /* TaskList.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CB1CF41AB966E88342206021 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3B12B737BC10BF53DD1EAC18 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1C689BEC92C6C306293E92A4;
+			remoteInfo = TodoFocus;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		09C862E8A67C64254AA0FAFD /* TodoFocusApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoFocusApp.swift; sourceTree = "<group>"; };
+		1254562B8AC8B25D5E6BE45F /* MenuBarTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarTitle.swift; sourceTree = "<group>"; };
+		1CA6D9A635407C31B8F77CE1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3814D77FA490718E0F3A018D /* MenuBarContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContent.swift; sourceTree = "<group>"; };
+		45291FE13808DB9E3E571E3F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5A52F9F4C26B190530B0618D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		6FE496D600E874CB6B885E02 /* TodoFocusTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TodoFocusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		859086D77DD75EBFEDE71337 /* TodoFocus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TodoFocus.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9ADBF3D6A3472974A2331ACC /* TodoFocus.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodoFocus.entitlements; sourceTree = "<group>"; };
+		E1BF39E77880B22E9118821B /* TaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItem.swift; sourceTree = "<group>"; };
+		E37186184547C7A18512D236 /* TaskList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskList.swift; sourceTree = "<group>"; };
+		ED5016E63CFC1786014C86A3 /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };
+		F2570EF4B51072FFE563530A /* TodoFocusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoFocusTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		205DB0C6E97B715C85D9266D = {
+			isa = PBXGroup;
+			children = (
+				8D686C98C77BE990326A63A5 /* TodoFocus */,
+				AB1CE3D03468381417604607 /* TodoFocusTests */,
+				398A454E347837A751496343 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		35AA8AF168FB3C4BF8412430 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				1254562B8AC8B25D5E6BE45F /* MenuBarTitle.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		398A454E347837A751496343 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				859086D77DD75EBFEDE71337 /* TodoFocus.app */,
+				6FE496D600E874CB6B885E02 /* TodoFocusTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		48318A59EDFE1DB98B2DAB53 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1CA6D9A635407C31B8F77CE1 /* Assets.xcassets */,
+				9ADBF3D6A3472974A2331ACC /* TodoFocus.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7082F5C3144C3AF7D0F26337 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				45291FE13808DB9E3E571E3F /* ContentView.swift */,
+				3814D77FA490718E0F3A018D /* MenuBarContent.swift */,
+				5A52F9F4C26B190530B0618D /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8D686C98C77BE990326A63A5 /* TodoFocus */ = {
+			isa = PBXGroup;
+			children = (
+				F211A7D02F06153E5DC63C77 /* App */,
+				ADD3F3E8DA06C523F909FE67 /* Models */,
+				48318A59EDFE1DB98B2DAB53 /* Resources */,
+				35AA8AF168FB3C4BF8412430 /* Support */,
+				7082F5C3144C3AF7D0F26337 /* Views */,
+			);
+			path = TodoFocus;
+			sourceTree = "<group>";
+		};
+		AB1CE3D03468381417604607 /* TodoFocusTests */ = {
+			isa = PBXGroup;
+			children = (
+				F2570EF4B51072FFE563530A /* TodoFocusTests.swift */,
+			);
+			path = TodoFocusTests;
+			sourceTree = "<group>";
+		};
+		ADD3F3E8DA06C523F909FE67 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E1BF39E77880B22E9118821B /* TaskItem.swift */,
+				E37186184547C7A18512D236 /* TaskList.swift */,
+				ED5016E63CFC1786014C86A3 /* TaskStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F211A7D02F06153E5DC63C77 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				09C862E8A67C64254AA0FAFD /* TodoFocusApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1C689BEC92C6C306293E92A4 /* TodoFocus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32843FC8FD731ABF016CBDD2 /* Build configuration list for PBXNativeTarget "TodoFocus" */;
+			buildPhases = (
+				AF06E9FA579B93BC8CDAB5CB /* Sources */,
+				F6EA7393ACA57BA5F615A533 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TodoFocus;
+			packageProductDependencies = (
+			);
+			productName = TodoFocus;
+			productReference = 859086D77DD75EBFEDE71337 /* TodoFocus.app */;
+			productType = "com.apple.product-type.application";
+		};
+		23D52E1547A00A774F4A28C9 /* TodoFocusTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6FD3E03CEA1E6F25574ECFCB /* Build configuration list for PBXNativeTarget "TodoFocusTests" */;
+			buildPhases = (
+				BD3E7E12B17ABD0B2104ADDE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				32C3CEA0B71D34226B6FE779 /* PBXTargetDependency */,
+			);
+			name = TodoFocusTests;
+			packageProductDependencies = (
+			);
+			productName = TodoFocusTests;
+			productReference = 6FE496D600E874CB6B885E02 /* TodoFocusTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3B12B737BC10BF53DD1EAC18 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1C689BEC92C6C306293E92A4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					23D52E1547A00A774F4A28C9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 844AC393FAE7F87338EF0354 /* Build configuration list for PBXProject "TodoFocus" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 205DB0C6E97B715C85D9266D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 398A454E347837A751496343 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1C689BEC92C6C306293E92A4 /* TodoFocus */,
+				23D52E1547A00A774F4A28C9 /* TodoFocusTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F6EA7393ACA57BA5F615A533 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1D170FF4F65EE6937C7199F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AF06E9FA579B93BC8CDAB5CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3149DB42012F216C280BFF16 /* ContentView.swift in Sources */,
+				6044ABF163655ADF69C7A880 /* MenuBarContent.swift in Sources */,
+				DE231CF91315F7EFE016F521 /* MenuBarTitle.swift in Sources */,
+				1C6ED1660909E17AEE1F56F6 /* SettingsView.swift in Sources */,
+				2D138E66A69C3EC45D5AF4A4 /* TaskItem.swift in Sources */,
+				EAC3F932E040437CF9BD66C3 /* TaskList.swift in Sources */,
+				5C7D37FBF169C3D752875045 /* TaskStore.swift in Sources */,
+				4BB2B274919A210E4B9B5543 /* TodoFocusApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD3E7E12B17ABD0B2104ADDE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F7ADA1D64B0D6D0D5374894 /* TodoFocusTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		32C3CEA0B71D34226B6FE779 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1C689BEC92C6C306293E92A4 /* TodoFocus */;
+			targetProxy = CB1CF41AB966E88342206021 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1FBDFDF4BA8CA1B3A5A87A82 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.todofocus.TodoFocusTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Todo Focus.app/Contents/MacOS/Todo Focus";
+			};
+			name = Release;
+		};
+		2823470E65AF1C14E58824BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		2FBFE26F3548AD920A0F214F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TodoFocus/Resources/TodoFocus.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Todo Focus";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.todofocus.TodoFocus;
+				PRODUCT_NAME = "Todo Focus";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5412E66949AC12BCA5ADAAEA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9641C92A1E697DDB164E1A62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TodoFocus/Resources/TodoFocus.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Todo Focus";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.todofocus.TodoFocus;
+				PRODUCT_NAME = "Todo Focus";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C6494356A8FC70C76B9FB20A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.todofocus.TodoFocusTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Todo Focus.app/Contents/MacOS/Todo Focus";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		32843FC8FD731ABF016CBDD2 /* Build configuration list for PBXNativeTarget "TodoFocus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9641C92A1E697DDB164E1A62 /* Debug */,
+				2FBFE26F3548AD920A0F214F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6FD3E03CEA1E6F25574ECFCB /* Build configuration list for PBXNativeTarget "TodoFocusTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6494356A8FC70C76B9FB20A /* Debug */,
+				1FBDFDF4BA8CA1B3A5A87A82 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		844AC393FAE7F87338EF0354 /* Build configuration list for PBXProject "TodoFocus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5412E66949AC12BCA5ADAAEA /* Debug */,
+				2823470E65AF1C14E58824BF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3B12B737BC10BF53DD1EAC18 /* Project object */;
+}
