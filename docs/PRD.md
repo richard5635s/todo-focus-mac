@@ -34,13 +34,17 @@ All mac users.
 | Easy toggle of app | Toggle to show app using shortcut (allow user to edit the shortcut, but provide a default shortcut, a combination that most likely will not overlap with macOS and popular app's shortcuts) |   |
 | Highlight task | - Highlight the task that is on top of the list: inside the app, also in MacOS top menu bar |   |
 | Multiple to-do lists | - One more layer of to-do list grouping. Allow user create multiple to-do lists, rename, delete them.<br>- The first to-do list "My Tasks" is there by default, cannot be deleted nor edited<br>- Allow moving in between task list by drag-and-drop<br>- This means, user needs to select which to-do list to highlight. |   |
-| Menu bar item | - Shows the highlighted task's title in the macOS menu bar, cut off at 28 characters with "…"<br>- Clicking it opens a dropdown with: the full task title, "Complete task" (checks it off; the next task in that list becomes highlighted), and "Quit Todo Focus" |   |
+| Menu bar item | - Shows the highlighted task's title in the macOS menu bar, cut off at 28 characters with "…"<br>- Clicking it opens a dropdown with: the full task title, "Complete task" (checks it off; the next task in that list becomes highlighted), and "Quit Todo Focus"<br>- When the highlighted list has no open tasks, the menu bar shows "All done" |   |
 | Collapsible sidebar | - The sidebar of lists can be collapsed and expanded with the sidebar button in the title bar |   |
-| Compact layout | - A denser layout for smaller windows: shorter rows, Focus Now task on one line |   |
+| Compact layout | - A denser layout: shorter rows, Focus Now task on one line<br>- Switched on and off with a manual toggle (not automatic by window size) |   |
 | List indicators | - Each list shows its number of open tasks<br>- The highlighted list shows a target icon in the sidebar and an "In menu bar" badge next to its title<br>- "My Tasks" shows a lock icon (cannot be renamed or deleted) |   |
 | Task "⋯" menu | - Shown when hovering a task: Edit (⌘E), Move to list ›, Delete task (⌘⌫)<br>- "Move to list" is the non-drag way to move a task to another list |   |
 | Keyboard shortcuts | - ⌘N add task, ⌘E edit task, ⌘⌫ delete task<br>- ⌃⌥T show/hide the app from anywhere (default, can be changed) |   |
-| Completed section | - Collapsible, shows the number of completed tasks |   |
+| Completed section | - Collapsible, shows the number of completed tasks<br>- Completed tasks can be unchecked, which moves them back to the list<br>- "Clear" deletes all completed tasks in that list |   |
+| Dock icon | - The app has a Dock icon. Clicking it opens the window (a second way to open it besides ⌃⌥T) |   |
+| List actions | - Right-click a list in the sidebar for: Rename, Show in menu bar, Delete list<br>- Deleting a list happens immediately, with no confirmation dialog<br>- "Create new list" adds an inline name field at the end of the sidebar; Return creates the list, Esc cancels |   |
+| Settings | - Opened with the gear button in the title bar<br>- Keyboard shortcut: shortcut recorder for show/hide, with a reset to ⌃⌥T<br>- Layout: Standard / Compact switch (the manual toggle)<br>- Menu bar: picker for which list is shown in the menu bar |   |
+| Empty state | - When a list has no open tasks, the task area shows "All done" with a short hint to add a task |   |
 
 ## 6. User flows
 
@@ -62,7 +66,7 @@ All mac users.
 - Data storage / sync: Done locally (no sync)
 - Font: SF Pro (the macOS system font), instead of Figtree used in the Wonder design
 - App menu: only "About Todo Focus" and "Quit Todo Focus". No File, Edit, View, Window or Help menus. Standard text-editing shortcuts (⌘C, ⌘V, ⌘X, ⌘Z, ⌘A) must still work in text fields without a visible Edit menu.
-- Design reference: Wonder file "Welcome to Wonder", Todo Focus artboards (Desktop, Top Bar, Sidebar Collapsed, Compact, Compact Collapsed)
+- Design reference: Wonder file "Welcome to Wonder", Todo Focus artboards (Desktop, Top Bar, Sidebar Collapsed, Compact, Compact Collapsed, plus Menu Bar Dropdown, Empty List, List Menu, New List and Settings added on 2026-11-25). The original five artboards still show File / Edit / View / Window / Help and the full task title in the menu bar; the PRD (About / Quit only, 28-character limit) takes priority.
 
 ## 8. Success metrics
 
@@ -72,13 +76,20 @@ All mac users.
 
 ## 9. Open questions
 
-- Dock icon or menu bar only? The app menu (About / Quit) only shows while the app is in front.
-- What does the menu bar show when the highlighted list has no open tasks? For example "All done", or just an icon.
-- Should the menu bar dropdown also have "Open Todo Focus"? Right now the only way to open the window is ⌃⌥T.
-- Deleting a list: are its tasks deleted or moved to "My Tasks"? Is there a confirmation dialog?
-- Can completed tasks be un-checked? Can the Completed section be cleared?
-- Compact layout: switches automatically by window size, or a manual toggle?
-- Dark mode: follow the system setting?
-- Success metrics need data from users, but storage is local only: opt-in anonymous analytics, or stats shown only to the user?
-- Designs still missing: empty states, Settings (shortcut picker), create / rename / delete list, menu bar dropdown.
+- Deleting a list: are its tasks deleted together with it, or moved to "My Tasks"?
 - Goals, Non-goals and the Priority column are still empty.
+
+## 10. Decisions log
+
+- 2026-11-25: Dock icon: yes. Clicking it opens the window.
+- 2026-11-25: Empty highlighted list: menu bar shows "All done".
+- 2026-11-25: Menu bar dropdown: full task title, Complete task, Quit. No "Open" item; the Dock icon and ⌃⌥T open the window.
+- 2026-11-25: Delete list: no confirmation dialog.
+- 2026-11-25: Completed tasks can be unchecked; "Clear" deletes all completed tasks.
+- 2026-11-25: Compact layout: manual toggle.
+- 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
+
+## 11. Backlog (post-MVP)
+
+- Dark mode: follow the system setting.
+- Success metrics data: decide between opt-in anonymous analytics and stats shown only to the user, since storage is local only.
