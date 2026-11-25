@@ -42,7 +42,7 @@ All mac users.
 | Keyboard shortcuts | - ⌘N add task, ⌘E edit task, ⌘⌫ delete task<br>- ⌃⌥T show/hide the app from anywhere (default, can be changed) |   |
 | Completed section | - Collapsible, shows the number of completed tasks<br>- Completed tasks can be unchecked, which moves them back to the list<br>- "Clear" deletes all completed tasks in that list |   |
 | Dock icon | - The app has a Dock icon. Clicking it opens the window (a second way to open it besides ⌃⌥T) |   |
-| List actions | - Right-click a list in the sidebar for: Rename, Show in menu bar, Delete list<br>- Deleting a list happens immediately, with no confirmation dialog<br>- "Create new list" adds an inline name field at the end of the sidebar; Return creates the list, Esc cancels |   |
+| List actions | - Right-click a list in the sidebar for: Rename, Show in menu bar, Delete list<br>- Deleting a list shows a confirmation prompt first. Confirming deletes the list and all tasks in it (open and completed)<br>- "Create new list" adds an inline name field at the end of the sidebar; Return creates the list, Esc cancels |   |
 | Settings | - Opened with the gear button in the title bar<br>- Keyboard shortcut: shortcut recorder for show/hide, with a reset to ⌃⌥T<br>- Layout: Standard / Compact switch (the manual toggle)<br>- Menu bar: picker for which list is shown in the menu bar |   |
 | Empty state | - When a list has no open tasks, the task area shows "All done" with a short hint to add a task |   |
 
@@ -66,7 +66,7 @@ All mac users.
 - Data storage / sync: Done locally (no sync)
 - Font: SF Pro (the macOS system font), instead of Figtree used in the Wonder design
 - App menu: only "About Todo Focus" and "Quit Todo Focus". No File, Edit, View, Window or Help menus. Standard text-editing shortcuts (⌘C, ⌘V, ⌘X, ⌘Z, ⌘A) must still work in text fields without a visible Edit menu.
-- Design reference: Wonder file "Welcome to Wonder", Todo Focus artboards (Desktop, Top Bar, Sidebar Collapsed, Compact, Compact Collapsed, plus Menu Bar Dropdown, Empty List, List Menu, New List and Settings added on 2026-11-25). The original five artboards still show File / Edit / View / Window / Help and the full task title in the menu bar; the PRD (About / Quit only, 28-character limit) takes priority.
+- Design reference: Wonder file "Welcome to Wonder", Todo Focus artboards (Desktop, Top Bar, Sidebar Collapsed, Compact, Compact Collapsed, plus Menu Bar Dropdown, Empty List, List Menu, New List, Settings and Delete List Confirmation added on 2026-11-25). The original five artboards still show File / Edit / View / Window / Help and the full task title in the menu bar; the PRD (About / Quit only, 28-character limit) takes priority.
 
 ## 8. Success metrics
 
@@ -76,15 +76,14 @@ All mac users.
 
 ## 9. Open questions
 
-- Deleting a list: are its tasks deleted together with it, or moved to "My Tasks"?
-- Goals, Non-goals and the Priority column are still empty.
+- None right now. Goals, Non-goals and the Priority column are intentionally left empty for now.
 
 ## 10. Decisions log
 
 - 2026-11-25: Dock icon: yes. Clicking it opens the window.
 - 2026-11-25: Empty highlighted list: menu bar shows "All done".
 - 2026-11-25: Menu bar dropdown: full task title, Complete task, Quit. No "Open" item; the Dock icon and ⌃⌥T open the window.
-- 2026-11-25: Delete list: no confirmation dialog.
+- 2026-11-25: Delete list: shows a confirmation prompt, and deletes all tasks in the list. (Replaces the earlier "no confirmation" decision.)
 - 2026-11-25: Completed tasks can be unchecked; "Clear" deletes all completed tasks.
 - 2026-11-25: Compact layout: manual toggle.
 - 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
