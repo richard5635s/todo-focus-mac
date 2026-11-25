@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Settings window (PRD: "Settings"). Placeholder until the shortcut recorder,
-/// layout switch and menu bar list picker are built.
+/// Settings window (PRD: "Settings"). The shortcut recorder and the menu bar
+/// list picker are still to be built; the layout switch works.
 struct SettingsView: View {
-    @AppStorage("layout") private var layout = "standard"
+    @AppStorage("layout") private var layout = LayoutMode.standard
 
     var body: some View {
         Form {
@@ -12,13 +12,15 @@ struct SettingsView: View {
             }
             Section("Layout") {
                 Picker("Window layout", selection: $layout) {
-                    Text("Standard").tag("standard")
-                    Text("Compact").tag("compact")
+                    ForEach(LayoutMode.allCases) { mode in
+                        Text(mode.title).tag(mode)
+                    }
                 }
                 .pickerStyle(.segmented)
             }
         }
         .formStyle(.grouped)
         .frame(width: 460)
+        .preferredColorScheme(.light)
     }
 }

@@ -73,6 +73,53 @@ struct TaskStoreTests {
         #expect(try context.fetch(FetchDescriptor<TaskItem>()).map(\.title) == ["Open"])
     }
 
+    @Test func createAndRenameList() throws {
+        let context = try makeContext()
+        TaskStore.ensureDefaultList(in: context)
+        let existing = try context.fetch(FetchDescriptor<TaskList>())
+        let list = try #require(TaskStore.createList(named: "  Reading  ", after: existing, in: context))
+        #expect(list.name == "Reading")
+        #expect(list.sortIndex == 1)
+        TaskStore.rename(list, to: "Books", in: context)
+        #expect(list.name == "Books")
+        #expect(TaskStore.createList(named: "   ", after: existing, in: context) == nil)
+    }
+
+    @Test func myTasksCannotBeRenamedOrDeleted() throws {
+        let context = try makeContext()
+        TaskStore.ensureDefaultList(in: context)
+        let myTasks = try #require(try context.fetch(FetchDescriptor<TaskList>()).first)
+        TaskStore.rename(myTasks, to: "Other", in: context)
+        TaskStore.deleteList(myTasks, among: [myTasks], in: context)
+        #expect(myTasks.name == "My Tasks")
+        #expect(try context.fetch(FetchDescriptor<TaskList>()).count == 1)
+    }
+
+    @Test func deletingHighlightedListHighlightsMyTasks() throws {
+        let context = try makeContext()
+        TaskStore.ensureDefaultList(in: context)
+        let myTasks = try #require(try context.fetch(FetchDescriptor<TaskList>()).first)
+        let work = try #require(TaskStore.createList(named: "Work", after: [myTasks], in: context))
+        TaskStore.highlight(work, among: [myTasks, work], in: context)
+        #expect(myTasks.isHighlighted == false)
+        TaskStore.deleteList(work, among: [myTasks, work], in: context)
+        #expect(myTasks.isHighlighted == true)
+    }
+
+    @Test func movingTaskKeepsTargetFocus() throws {
+        let context = try makeContext()
+        let home = TaskList(name: "Home", sortIndex: 1)
+        let work = TaskList(name: "Work", sortIndex: 2)
+        context.insert(home)
+        context.insert(work)
+        TaskStore.addTask(titled: "Work focus", to: work, in: context)
+        let task = try #require(TaskStore.addTask(titled: "Move me", to: home, in: context))
+        TaskStore.move(task, to: work, in: context)
+        #expect(home.tasks.isEmpty)
+        #expect(work.focusTask?.title == "Work focus")
+        #expect(work.openTasks.last?.title == "Move me")
+    }
+
     @Test func deletingListDeletesItsTasks() throws {
         let context = try makeContext()
         let list = TaskList(name: "Work", sortIndex: 1)

@@ -2,7 +2,7 @@
 
 A focused to-do app for macOS.
 
-> **Status:** Early skeleton. The app builds and runs with basic lists, tasks and a menu bar item. Requirements are in [`docs/PRD.md`](docs/PRD.md).
+> **Status:** Main window built to the Wonder design. Some features are still to come (see below). Requirements are in [`docs/PRD.md`](docs/PRD.md).
 
 ## Requirements
 
@@ -45,12 +45,26 @@ xcodebuild -project TodoFocus.xcodeproj -scheme TodoFocus -destination 'platform
 
 ## What works so far
 
-- "My Tasks" list created on first launch; data stored locally with SwiftData
-- Add tasks (newest goes to the top and becomes Focus Now), check / uncheck, Clear completed
-- Menu bar item showing the focus task (cut at 28 characters) or "All done", with Complete task and Quit
-- Placeholder Settings window
+![Main window, Standard layout](docs/previews/preview-standard.png)
 
-Not built yet: the full Wonder design, create / rename / delete lists, drag and drop, the global ⌃⌥T shortcut, Compact layout, the About / Quit-only app menu, and the app icon.
+- Main window built to the Wonder design: title bar, lists sidebar, Focus Now card, Up next, Completed
+- "My Tasks" list created on first launch; data stored locally with SwiftData
+- Add tasks (newest goes to the top and becomes Focus Now), check / uncheck, click a task to edit it
+- Hover a task for the "⋯" menu: Edit, Move to list, Delete task
+- Lists: create inline, right-click to Rename, Show in menu bar, or Delete (with confirmation; deletes its tasks)
+- Completed section: collapse / expand, Clear
+- Collapsible sidebar; Standard / Compact layout switch in Settings
+- Menu bar item showing the focus task (cut at 28 characters) or "All done", with Complete task and Quit
+
+Not built yet: drag and drop, the global ⌃⌥T shortcut, the About / Quit-only app menu, the Settings shortcut recorder and list picker, and the app icon.
+
+### Previewing with sample data
+
+Debug builds can start with the sample tasks from the design, kept in memory so your real tasks are untouched. In Xcode, add these to Product → Scheme → Edit Scheme → Run → Arguments, or pass them on the command line:
+
+- `-sampleData YES` loads the sample lists and tasks
+- `-sampleDataEmpty YES` (with the above) leaves My Tasks with no open tasks, to see the "All done" state
+- `-layout compact` or `-layout standard`, and `-sidebarCollapsed YES` or `NO`
 
 ## Saving your work to GitHub
 
