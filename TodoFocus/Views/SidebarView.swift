@@ -11,6 +11,8 @@ struct SidebarView: View {
     @State private var renamingListID: PersistentIdentifier?
     @State private var isCreating = false
     @State private var listPendingDeletion: TaskList?
+    /// The list a dragged task is hovering over.
+    @State private var dropTargetListID: PersistentIdentifier?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -90,8 +92,31 @@ struct SidebarView: View {
         .padding(.horizontal, 8)
         .frame(height: m.sidebarRow)
         .background(isSelected ? Palette.accentMuted : .clear, in: RoundedRectangle(cornerRadius: Radius.element))
+        .overlay(
+            // Outline the list while a task is dragged over it.
+            RoundedRectangle(cornerRadius: Radius.element)
+                .strokeBorder(Palette.focus, lineWidth: 2)
+                .background(Palette.focusSubtle.opacity(0.6), in: RoundedRectangle(cornerRadius: Radius.element))
+                .opacity(dropTargetListID == list.id ? 1 : 0)
+                .allowsHitTesting(false)
+        )
         .contentShape(Rectangle())
         .onTapGesture { selectedListID = list.id }
+        .dropDestination(for: String.self) { items, _ in
+            dropTargetListID = nil
+            guard let payload = items.first, let task = TaskDrag.task(from: payload, in: context),
+                  task.list !== list else { return false }
+            withAnimation(.easeOut(duration: 0.15)) {
+                TaskStore.move(task, to: list, in: context)
+            }
+            return true
+        } isTargeted: { isTargeted in
+            if isTargeted {
+                dropTargetListID = list.id
+            } else if dropTargetListID == list.id {
+                dropTargetListID = nil
+            }
+        }
         .contextMenu {
             if !list.isDefault {
                 Button("Rename", systemImage: "pencil") { renamingListID = list.id }

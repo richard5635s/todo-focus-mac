@@ -52,6 +52,7 @@ xcodebuild -project TodoFocus.xcodeproj -scheme TodoFocus -destination 'platform
 - "My Tasks" list created on first launch; data stored locally with SwiftData
 - Add tasks (newest goes to the top and becomes Focus Now), check / uncheck, click a task to edit it
 - Hover a task for the "⋯" menu: Edit, Move to list, Delete task
+- Drag and drop: drag a task (or the Focus Now card) to reorder it, or onto a list in the sidebar to move it there
 - Lists: create inline, right-click to Rename, Show in menu bar, or Delete (with confirmation; deletes its tasks)
 - Completed section: collapse / expand, Clear
 - Global ⌃⌥T shortcut shows / hides the app from anywhere; change or reset it in Settings
@@ -59,7 +60,7 @@ xcodebuild -project TodoFocus.xcodeproj -scheme TodoFocus -destination 'platform
 - Collapsible sidebar; Standard / Compact layout switch in Settings
 - Menu bar item showing the focus task (cut at 28 characters) or "All done", with Complete task and Quit
 
-Not built yet: drag and drop, the About / Quit-only app menu, the Settings list picker, and the app icon.
+Not built yet: the About / Quit-only app menu, the Settings list picker, and the app icon.
 
 ### Previewing with sample data
 

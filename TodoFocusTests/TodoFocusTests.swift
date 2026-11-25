@@ -127,6 +127,33 @@ struct TaskStoreTests {
         #expect(work.openTasks.last?.title == "Move me")
     }
 
+    @Test func reorderMovesTaskBeforeTarget() throws {
+        let context = try makeContext()
+        let list = TaskList(name: "Work", sortIndex: 1)
+        context.insert(list)
+        // addTask puts each new task on top, so the order is C, B, A.
+        let a = try #require(TaskStore.addTask(titled: "A", to: list, in: context))
+        let b = try #require(TaskStore.addTask(titled: "B", to: list, in: context))
+        let c = try #require(TaskStore.addTask(titled: "C", to: list, in: context))
+        TaskStore.reorder(a, before: c, in: list, context: context)
+        #expect(list.openTasks.map(\.title) == ["A", "C", "B"])
+        #expect(list.focusTask === a)
+        TaskStore.reorder(a, before: nil, in: list, context: context)
+        #expect(list.openTasks.map(\.title) == ["C", "B", "A"])
+        TaskStore.reorder(b, before: b, in: list, context: context)
+        #expect(list.openTasks.map(\.title) == ["C", "B", "A"])
+    }
+
+    @Test func dragPayloadFindsTheTask() throws {
+        let context = try makeContext()
+        let list = TaskList(name: "Work", sortIndex: 1)
+        context.insert(list)
+        let task = try #require(TaskStore.addTask(titled: "Drag me", to: list, in: context))
+        let payload = TaskDrag.payload(for: task)
+        #expect(TaskDrag.task(from: payload, in: context) === task)
+        #expect(TaskDrag.task(from: "some other text", in: context) == nil)
+    }
+
     @Test func deletingListDeletesItsTasks() throws {
         let context = try makeContext()
         let list = TaskList(name: "Work", sortIndex: 1)

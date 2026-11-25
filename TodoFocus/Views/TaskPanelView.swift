@@ -10,6 +10,9 @@ struct TaskPanelView: View {
 
     @State private var isAdding = false
     @State private var editingTaskID: PersistentIdentifier?
+    /// The row a dragged task is hovering over (a line is drawn above it), or the space after the last task.
+    @State private var dropTargetID: PersistentIdentifier?
+    @State private var isTargetingEnd = false
     @AppStorage("completedCollapsed") private var completedCollapsed = false
 
     var body: some View {
@@ -27,16 +30,29 @@ struct TaskPanelView: View {
                         FocusCard(task: focus) {
                             TaskStore.setCompleted(focus, true, in: context)
                         }
+                        .draggable(TaskDrag.payload(for: focus)) { DragPreview(title: focus.title) }
+                        .modifier(dropTarget(before: focus))
                         let upNext = Array(list.openTasks.dropFirst())
-                        if !upNext.isEmpty {
-                            VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            if !upNext.isEmpty {
                                 SectionLabel(text: "Up next").padding(.bottom, 4)
-                                ForEach(upNext) { task in
-                                    TaskRow(task: task, lists: lists, isEditing: editingTaskID == task.id) {
-                                        editingTaskID = $0 ? task.id : nil
-                                    }
-                                }
                             }
+                            ForEach(upNext) { task in
+                                let isEditing = editingTaskID == task.id
+                                TaskRow(task: task, lists: lists, isEditing: isEditing) {
+                                    editingTaskID = $0 ? task.id : nil
+                                }
+                                .draggable(TaskDrag.payload(for: task)) { DragPreview(title: task.title) }
+                                .modifier(dropTarget(before: task))
+                            }
+                            // Dropping below the last task puts the dragged task at the end.
+                            Color.clear
+                                .frame(height: 28)
+                                .frame(maxWidth: .infinity)
+                                .overlay(alignment: .top) { DropLine().opacity(isTargetingEnd ? 1 : 0) }
+                                .dropDestination(for: String.self) { items, _ in
+                                    handleDrop(items, before: nil)
+                                } isTargeted: { isTargetingEnd = $0 }
                         }
                     } else {
                         EmptyStateView(listName: list.name)
@@ -61,6 +77,29 @@ struct TaskPanelView: View {
                 .opacity(0)
                 .allowsHitTesting(false)
         }
+    }
+
+    /// Lets a dragged task be dropped just above `task`, with a blue line showing where it will land.
+    private func dropTarget(before task: TaskItem) -> DropBeforeModifier {
+        DropBeforeModifier(isTargeted: dropTargetID == task.id) { isTargeted in
+            if isTargeted {
+                dropTargetID = task.id
+            } else if dropTargetID == task.id {
+                dropTargetID = nil
+            }
+        } onDrop: { items in
+            handleDrop(items, before: task)
+        }
+    }
+
+    private func handleDrop(_ items: [String], before target: TaskItem?) -> Bool {
+        guard let payload = items.first, let dragged = TaskDrag.task(from: payload, in: context) else { return false }
+        withAnimation(.easeOut(duration: 0.15)) {
+            TaskStore.reorder(dragged, before: target, in: list, context: context)
+        }
+        dropTargetID = nil
+        isTargetingEnd = false
+        return true
     }
 
     private var header: some View {
@@ -270,5 +309,58 @@ private struct EmptyStateView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 56)
         .background(Palette.focusSubtle, in: RoundedRectangle(cornerRadius: Radius.container))
+    }
+}
+
+/// Drop target that shows a blue line above the row while a task is dragged over it.
+private struct DropBeforeModifier: ViewModifier {
+    let isTargeted: Bool
+    let onTargetChange: (Bool) -> Void
+    let onDrop: ([String]) -> Bool
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .top) {
+                DropLine()
+                    .offset(y: -3)
+                    .opacity(isTargeted ? 1 : 0)
+            }
+            .dropDestination(for: String.self) { items, _ in
+                onDrop(items)
+            } isTargeted: { onTargetChange($0) }
+    }
+}
+
+/// The blue line that marks where a dragged task will land.
+struct DropLine: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            Circle().strokeBorder(Palette.focus, lineWidth: 2).frame(width: 7, height: 7)
+            Rectangle().fill(Palette.focus).frame(height: 2)
+        }
+        .frame(height: 7)
+        .allowsHitTesting(false)
+    }
+}
+
+/// What follows the pointer while a task is being dragged.
+struct DragPreview: View {
+    let title: String
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .strokeBorder(Palette.borderEmphasized, lineWidth: 1.5)
+                .frame(width: 18, height: 18)
+            Text(title)
+                .font(.system(size: 14))
+                .foregroundStyle(Palette.textPrimary)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 10)
+        .frame(width: 280, height: 36, alignment: .leading)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.element))
+        .overlay(RoundedRectangle(cornerRadius: Radius.element).strokeBorder(Palette.border))
+        .shadow(color: Palette.shadow, radius: 8, y: 4)
     }
 }
