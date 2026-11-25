@@ -3,6 +3,8 @@ import SwiftUI
 
 @main
 struct TodoFocusApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     /// One store shared by the window, the menu bar item and Settings. Data stays on this Mac.
     private let container: ModelContainer
 

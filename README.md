@@ -9,6 +9,7 @@ A focused to-do app for macOS.
 - macOS 14 (Sonoma) or later
 - Xcode 26 or later
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
+- Swift package (fetched by Xcode automatically): [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) for the global shortcut
 
 ## Open and run
 
@@ -53,10 +54,12 @@ xcodebuild -project TodoFocus.xcodeproj -scheme TodoFocus -destination 'platform
 - Hover a task for the "⋯" menu: Edit, Move to list, Delete task
 - Lists: create inline, right-click to Rename, Show in menu bar, or Delete (with confirmation; deletes its tasks)
 - Completed section: collapse / expand, Clear
+- Global ⌃⌥T shortcut shows / hides the app from anywhere; change or reset it in Settings
+- Clicking the Dock icon reopens the window after it was closed
 - Collapsible sidebar; Standard / Compact layout switch in Settings
 - Menu bar item showing the focus task (cut at 28 characters) or "All done", with Complete task and Quit
 
-Not built yet: drag and drop, the global ⌃⌥T shortcut, the About / Quit-only app menu, the Settings shortcut recorder and list picker, and the app icon.
+Not built yet: drag and drop, the About / Quit-only app menu, the Settings list picker, and the app icon.
 
 ### Previewing with sample data
 

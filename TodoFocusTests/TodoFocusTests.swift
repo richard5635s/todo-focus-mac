@@ -1,7 +1,14 @@
 import Foundation
+import KeyboardShortcuts
 import SwiftData
 import Testing
 @testable import Todo_Focus
+
+struct ShortcutTests {
+    @Test func defaultShortcutIsControlOptionT() {
+        #expect(KeyboardShortcuts.Name.toggleApp.defaultShortcut == .init(.t, modifiers: [.control, .option]))
+    }
+}
 
 struct MenuBarTitleTests {
     @Test func shortTitleIsUnchanged() {

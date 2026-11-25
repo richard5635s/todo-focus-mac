@@ -22,6 +22,8 @@
 		B761C969E54CFDFF748AD62C /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D2F99D120E818FB7D2C7F0 /* Theme.swift */; };
 		C337EF668A785A3A1C8EC597 /* DebugSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A0C78046357298127AD5A4 /* DebugSnapshot.swift */; };
 		DE231CF91315F7EFE016F521 /* MenuBarTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1254562B8AC8B25D5E6BE45F /* MenuBarTitle.swift */; };
+		DF8C4A7745C21D75493EBD0C /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = B90301326627CED25714768F /* KeyboardShortcuts */; };
+		E9D14218605240ED62F7B9BD /* WindowToggler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6F355D422D7888B7C30C07C /* WindowToggler.swift */; };
 		EAC3F932E040437CF9BD66C3 /* TaskList.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37186184547C7A18512D236 /* TaskList.swift */; };
 /* End PBXBuildFile section */
 
@@ -51,11 +53,23 @@
 		859086D77DD75EBFEDE71337 /* TodoFocus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TodoFocus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9ADBF3D6A3472974A2331ACC /* TodoFocus.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodoFocus.entitlements; sourceTree = "<group>"; };
 		A68965B010AD4E127AF6AE19 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		B6F355D422D7888B7C30C07C /* WindowToggler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowToggler.swift; sourceTree = "<group>"; };
 		E1BF39E77880B22E9118821B /* TaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItem.swift; sourceTree = "<group>"; };
 		E37186184547C7A18512D236 /* TaskList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskList.swift; sourceTree = "<group>"; };
 		ED5016E63CFC1786014C86A3 /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };
 		F2570EF4B51072FFE563530A /* TodoFocusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoFocusTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		06ABB2C6842F5601A9DD84C2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF8C4A7745C21D75493EBD0C /* KeyboardShortcuts in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		205DB0C6E97B715C85D9266D = {
@@ -143,6 +157,7 @@
 			isa = PBXGroup;
 			children = (
 				09C862E8A67C64254AA0FAFD /* TodoFocusApp.swift */,
+				B6F355D422D7888B7C30C07C /* WindowToggler.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -156,6 +171,7 @@
 			buildPhases = (
 				AF06E9FA579B93BC8CDAB5CB /* Sources */,
 				F6EA7393ACA57BA5F615A533 /* Resources */,
+				06ABB2C6842F5601A9DD84C2 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -163,6 +179,7 @@
 			);
 			name = TodoFocus;
 			packageProductDependencies = (
+				B90301326627CED25714768F /* KeyboardShortcuts */,
 			);
 			productName = TodoFocus;
 			productReference = 859086D77DD75EBFEDE71337 /* TodoFocus.app */;
@@ -214,6 +231,9 @@
 			);
 			mainGroup = 205DB0C6E97B715C85D9266D;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3B7ACF75D8CF55061DC36490 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 398A454E347837A751496343 /* Products */;
 			projectDirPath = "";
@@ -255,6 +275,7 @@
 				5C7D37FBF169C3D752875045 /* TaskStore.swift in Sources */,
 				B761C969E54CFDFF748AD62C /* Theme.swift in Sources */,
 				4BB2B274919A210E4B9B5543 /* TodoFocusApp.swift in Sources */,
+				E9D14218605240ED62F7B9BD /* WindowToggler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -515,6 +536,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3B7ACF75D8CF55061DC36490 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B90301326627CED25714768F /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B7ACF75D8CF55061DC36490 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3B12B737BC10BF53DD1EAC18 /* Project object */;
 }

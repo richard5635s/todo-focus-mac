@@ -1,3 +1,4 @@
+import KeyboardShortcuts
 import SwiftData
 import SwiftUI
 
@@ -7,6 +8,8 @@ struct MainView: View {
     @AppStorage("layout") private var layout = LayoutMode.standard
     @AppStorage("sidebarCollapsed") private var sidebarCollapsed = false
     @State private var selectedListID: PersistentIdentifier?
+    /// The current show/hide shortcut, shown as a hint in the title bar.
+    @State private var shortcutText = KeyboardShortcuts.getShortcut(for: .toggleApp)?.description
 
     private var selectedList: TaskList? {
         lists.first { $0.id == selectedListID } ?? lists.first(where: \.isDefault) ?? lists.first
@@ -33,6 +36,11 @@ struct MainView: View {
         #if DEBUG
         .task { await DebugSnapshot.captureIfRequested() }
         #endif
+        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
+            // Keep the hint in sync when the shortcut is changed in Settings.
+            let text = KeyboardShortcuts.getShortcut(for: .toggleApp)?.description
+            if text != shortcutText { shortcutText = text }
+        }
         .navigationTitle("Todo Focus")
         .toolbar {
             ToolbarItem(placement: .navigation) {
@@ -44,15 +52,17 @@ struct MainView: View {
                 .help(sidebarCollapsed ? "Show sidebar" : "Hide sidebar")
             }
             ToolbarItemGroup(placement: .primaryAction) {
-                Text("⌃⌥T")
-                    .font(.system(size: 11, weight: .medium))
-                    .tracking(0.3)
-                    .foregroundStyle(Palette.textTertiary)
-                    .padding(.horizontal, 6)
-                    .frame(height: 20)
-                    .background(Palette.muted, in: RoundedRectangle(cornerRadius: Radius.inner))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.inner).strokeBorder(Palette.border))
-                    .help("Show or hide Todo Focus from any app")
+                if let shortcutText {
+                    Text(shortcutText)
+                        .font(.system(size: 11, weight: .medium))
+                        .tracking(0.3)
+                        .foregroundStyle(Palette.textTertiary)
+                        .padding(.horizontal, 6)
+                        .frame(height: 20)
+                        .background(Palette.muted, in: RoundedRectangle(cornerRadius: Radius.inner))
+                        .overlay(RoundedRectangle(cornerRadius: Radius.inner).strokeBorder(Palette.border))
+                        .help("Show or hide Todo Focus from any app")
+                }
                 SettingsLink {
                     Image(systemName: "gearshape")
                 }
