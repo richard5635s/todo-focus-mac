@@ -59,7 +59,49 @@ All mac users.
 7. User clicks the task shown in the macOS menu bar to open a dropdown, where they can complete the highlighted task or quit the app.
 8. User presses ⌃⌥T from anywhere to show or hide the app.
 
-## 7. Platform and technical notes
+## 7. Design
+
+Visual spec for the screens in the Wonder file "Welcome to Wonder" (see Design reference in section 8). Behaviour is defined in sections 5 and 6; this section covers how it looks.
+
+### 7.1 Design system
+
+- Based on [Astryx](https://github.com/meta/astryx) (Meta's open-source design system), neutral theme.
+- Font in the designs: Figtree (Astryx's font). The app uses SF Pro instead (section 8).
+- Colors:
+  - Surfaces: white; `#F1F1F1` for the muted surface (sidebar).
+  - Text: black primary, `#474747` secondary, `#6A6A6A` tertiary (low-emphasis controls and completed tasks).
+- Corner radii: 6px (small controls), 10px (rows, buttons, menus), 12px (window, cards).
+- Icons: Lucide (Astryx's icon set).
+- **Focus color: blue `#1F5FD6`.** Blue is the color most associated with calm, sustained concentration. It is used only where focus is meant: the Focus Now card, the target icons, and the "In menu bar" badge. Everything else stays neutral grey.
+
+### 7.2 Window and layout
+
+- The app window is 520px wide, about 35% of a 1440px-wide screen, so it stays out of the way.
+- **Title bar:**
+  - Left: window controls, the sidebar button, and the "Todo Focus" name.
+  - Right: the ⌃⌥T shortcut hint and the settings button.
+  - These controls use the lower-contrast tertiary grey.
+- **Sidebar:** lists with counts, with "Create new list" pinned to the bottom. When the sidebar is collapsed, the window keeps its width and the task area fills it.
+- **Task area:**
+  - List title and "Add task".
+  - The Focus Now card: the top task on a solid blue card.
+  - "Up next" for the rest of the open tasks.
+  - The Completed section at the bottom. Completed tasks show a filled grey check and struck-through text.
+
+### 7.3 Standard and Compact sizing
+
+| | Standard | Compact |
+|---|---|---|
+| Body text | 14px | 13px |
+| List title | 20px | 17px |
+| Focus Now task | 16px | 15px |
+| Section labels (uppercase) | 11px | 10px |
+| Task row height | 36px | 30px |
+| Sidebar row height | 32px | 28px |
+| Sidebar width | 168px | 156px |
+| Title bar height | 38px | 36px |
+
+## 8. Platform and technical notes
 
 - Platform: macOS 14 (Sonoma) or later
 - Tech: Swift / SwiftUI, with SwiftData for storage
@@ -68,17 +110,19 @@ All mac users.
 - App menu: only "About Todo Focus" and "Quit Todo Focus". No File, Edit, View, Window or Help menus. Standard text-editing shortcuts (⌘C, ⌘V, ⌘X, ⌘Z, ⌘A) must still work in text fields without a visible Edit menu.
 - Design reference: Wonder file "Welcome to Wonder", Todo Focus artboards (Desktop, Top Bar, Sidebar Collapsed, Compact, Compact Collapsed, plus Menu Bar Dropdown, Empty List, List Menu, New List, Settings and Delete List Confirmation added on 2026-11-25). The original five artboards still show File / Edit / View / Window / Help and the full task title in the menu bar; the PRD (About / Quit only, 28-character limit) takes priority.
 
-## 8. Success metrics
+## 9. Success metrics
 
 - Number of tasks made
 - Number of tasks that are done (complete rate)
 - Engagement (days used. Count 1 day use when user creates or completes a task)
 
-## 9. Open questions
+## 10. Open questions
 
-- None right now. Goals, Non-goals and the Priority column are intentionally left empty for now.
+- Should the window narrow when the sidebar is collapsed, or keep its 520px width? (Current designs keep 520px.)
+- App icon: the Dock icon needs an app icon, and the title bar currently shows only the "Todo Focus" name. A logo mark is still to be designed.
+- Goals, Non-goals and the Priority column are intentionally left empty for now.
 
-## 10. Decisions log
+## 11. Decisions log
 
 - 2026-11-25: Dock icon: yes. Clicking it opens the window.
 - 2026-11-25: Empty highlighted list: menu bar shows "All done".
@@ -88,7 +132,7 @@ All mac users.
 - 2026-11-25: Compact layout: manual toggle.
 - 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
 
-## 11. Backlog (post-MVP)
+## 12. Backlog (post-MVP)
 
 - Dark mode: follow the system setting.
 - Success metrics data: decide between opt-in anonymous analytics and stats shown only to the user, since storage is local only.
