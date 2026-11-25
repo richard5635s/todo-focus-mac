@@ -14,6 +14,7 @@ struct TaskPanelView: View {
     @State private var dropTargetID: PersistentIdentifier?
     @State private var isTargetingEnd = false
     @AppStorage("completedCollapsed") private var completedCollapsed = false
+    @State private var isConfirmingClear = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -27,7 +28,9 @@ struct TaskPanelView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if let focus = list.focusTask {
-                        FocusCard(task: focus) {
+                        FocusCard(task: focus, lists: lists, isEditing: editingTaskID == focus.id) {
+                            editingTaskID = $0 ? focus.id : nil
+                        } onComplete: {
                             TaskStore.setCompleted(focus, true, in: context)
                         }
                         .draggable(TaskDrag.payload(for: focus)) { DragPreview(title: focus.title) }
@@ -70,6 +73,22 @@ struct TaskPanelView: View {
         .padding(.top, 16)
         .padding(.bottom, 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        #if DEBUG
+        .onAppear {
+            // Debug-only launch options for previews: -previewEditFocus YES, -previewConfirmClear YES.
+            if UserDefaults.standard.bool(forKey: "previewEditFocus") { editingTaskID = list.focusTask?.id }
+            if UserDefaults.standard.bool(forKey: "previewConfirmClear") { isConfirmingClear = true }
+        }
+        #endif
+        .alert("Clear completed tasks?", isPresented: $isConfirmingClear) {
+            Button("Clear", role: .destructive) {
+                withAnimation { TaskStore.clearCompleted(in: list, context: context) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            let count = list.completedTasks.count
+            Text("\(count) completed \(count == 1 ? "task" : "tasks") in \(list.name) will be deleted. This can’t be undone.")
+        }
         .background {
             // ⌘N starts a new task, as shown in the design.
             Button("Add task") { isAdding = true }
@@ -142,9 +161,7 @@ struct TaskPanelView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                Button("Clear") {
-                    withAnimation { TaskStore.clearCompleted(in: list, context: context) }
-                }
+                Button("Clear") { isConfirmingClear = true }
                 .buttonStyle(.plain)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(Palette.textSecondary)
@@ -252,9 +269,16 @@ private struct AddTaskField: View {
 
 /// The blue Focus Now card for the top task.
 private struct FocusCard: View {
+    @Environment(\.modelContext) private var context
     @Environment(\.metrics) private var m
     let task: TaskItem
+    let lists: [TaskList]
+    let isEditing: Bool
+    let setEditing: (Bool) -> Void
     let onComplete: () -> Void
+
+    @State private var draft = ""
+    @FocusState private var fieldFocused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: m.isCompact ? 6 : 10) {
@@ -271,18 +295,54 @@ private struct FocusCard: View {
             }
             HStack(alignment: .top, spacing: 10) {
                 CheckCircle(checked: false, size: 20, onBlue: true, action: onComplete)
-                    .padding(.top, 1)
-                Text(task.title)
-                    .font(.system(size: m.focusTitle, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .lineLimit(m.isCompact ? 1 : 3)
-                    .lineSpacing(2)
-                Spacer(minLength: 0)
+                    .padding(.top, isEditing ? 5 : 1)
+                if isEditing {
+                    // Click the title to edit it, like any other task (PRD user flow 3).
+                    TextField("Task name", text: $draft, axis: .vertical)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: m.focusTitle, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .tint(.white)
+                        .lineLimit(1...4)
+                        .focused($fieldFocused)
+                        .onSubmit { commit() }
+                        .onExitCommand { setEditing(false) }
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Color.white.opacity(0.15), in: RoundedRectangle(cornerRadius: Radius.inner))
+                        .overlay(RoundedRectangle(cornerRadius: Radius.inner).strokeBorder(Color.white, lineWidth: 1.5))
+                        .onAppear {
+                            draft = task.title
+                            fieldFocused = true
+                        }
+                        .onChange(of: fieldFocused) { _, focused in
+                            if !focused { commit() }
+                        }
+                } else {
+                    Text(task.title)
+                        .font(.system(size: m.focusTitle, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(m.isCompact ? 1 : 3)
+                        .lineSpacing(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .onTapGesture { setEditing(true) }
+                        .help("Click to edit")
+                }
             }
         }
         .padding(m.isCompact ? 12 : 14)
         .background(Palette.focus, in: RoundedRectangle(cornerRadius: Radius.container))
         .shadow(color: Palette.shadow, radius: 6, y: 4)
+        .contextMenu {
+            TaskActionsMenuItems(task: task, lists: lists) { setEditing(true) }
+        }
+    }
+
+    private func commit() {
+        guard isEditing else { return }
+        TaskStore.rename(task, to: draft, in: context)
+        setEditing(false)
     }
 }
 

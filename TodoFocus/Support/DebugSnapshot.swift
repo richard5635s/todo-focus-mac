@@ -22,7 +22,16 @@ enum DebugSnapshot {
         if let data = rep.representation(using: .png, properties: [:]) {
             try? data.write(to: URL(fileURLWithPath: path))
         }
-        NSApp.terminate(nil)
+        // A prompt (sheet) is its own window; save it next to the main snapshot as "<name>-sheet.png".
+        if let sheetView = window.attachedSheet?.contentView?.superview,
+           let sheetRep = sheetView.bitmapImageRepForCachingDisplay(in: sheetView.bounds) {
+            sheetView.cacheDisplay(in: sheetView.bounds, to: sheetRep)
+            if let data = sheetRep.representation(using: .png, properties: [:]) {
+                let sheetPath = (path as NSString).deletingPathExtension + "-sheet.png"
+                try? data.write(to: URL(fileURLWithPath: sheetPath))
+            }
+        }
+        exit(0)  // Quit right away; a normal quit waits while a prompt is open.
     }
 }
 #endif

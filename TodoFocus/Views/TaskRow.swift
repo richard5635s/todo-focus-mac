@@ -72,18 +72,7 @@ struct TaskRow: View {
 
     private var moreMenu: some View {
         Menu {
-            Button("Edit", systemImage: "pencil") { setEditing(true) }
-                .keyboardShortcut("e")
-            Menu("Move to list", systemImage: "arrow.left.arrow.right") {
-                ForEach(lists.filter { $0.id != task.list?.id }) { list in
-                    Button(list.name) { TaskStore.move(task, to: list, in: context) }
-                }
-            }
-            Divider()
-            Button("Delete task", systemImage: "trash", role: .destructive) {
-                TaskStore.delete(task, in: context)
-            }
-            .keyboardShortcut(.delete)
+            TaskActionsMenuItems(task: task, lists: lists) { setEditing(true) }
         } label: {
             Image(systemName: "ellipsis")
                 .font(.system(size: 13, weight: .semibold))
@@ -101,5 +90,29 @@ struct TaskRow: View {
         guard isEditing else { return }
         TaskStore.rename(task, to: draft, in: context)
         setEditing(false)
+    }
+}
+
+/// Edit, Move to list and Delete task. Used by the "⋯" menu on task rows and
+/// by right-clicking the Focus Now card.
+struct TaskActionsMenuItems: View {
+    @Environment(\.modelContext) private var context
+    let task: TaskItem
+    let lists: [TaskList]
+    let onEdit: () -> Void
+
+    var body: some View {
+        Button("Edit", systemImage: "pencil", action: onEdit)
+            .keyboardShortcut("e")
+        Menu("Move to list", systemImage: "arrow.left.arrow.right") {
+            ForEach(lists.filter { $0.id != task.list?.id }) { list in
+                Button(list.name) { TaskStore.move(task, to: list, in: context) }
+            }
+        }
+        Divider()
+        Button("Delete task", systemImage: "trash", role: .destructive) {
+            TaskStore.delete(task, in: context)
+        }
+        .keyboardShortcut(.delete)
     }
 }

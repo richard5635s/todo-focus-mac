@@ -50,11 +50,11 @@ xcodebuild -project TodoFocus.xcodeproj -scheme TodoFocus -destination 'platform
 
 - Main window built to the Wonder design: title bar, lists sidebar, Focus Now card, Up next, Completed
 - "My Tasks" list created on first launch; data stored locally with SwiftData
-- Add tasks (newest goes to the top and becomes Focus Now), check / uncheck, click a task to edit it
+- Add tasks (newest goes to the top and becomes Focus Now), check / uncheck, click any task (including Focus Now) to edit it
 - Hover a task for the "⋯" menu: Edit, Move to list, Delete task
 - Drag and drop: drag a task (or the Focus Now card) to reorder it, or onto a list in the sidebar to move it there
 - Lists: create inline, right-click to Rename, Show in menu bar, or Delete (with confirmation; deletes its tasks)
-- Completed section: collapse / expand, Clear
+- Completed section: collapse / expand, Clear (with confirmation)
 - Global ⌃⌥T shortcut shows / hides the app from anywhere; change or reset it in Settings
 - Clicking the Dock icon reopens the window after it was closed
 - Collapsible sidebar; Standard / Compact layout switch in Settings
@@ -69,6 +69,7 @@ Debug builds can start with the sample tasks from the design, kept in memory so 
 - `-sampleData YES` loads the sample lists and tasks
 - `-sampleDataEmpty YES` (with the above) leaves My Tasks with no open tasks, to see the "All done" state
 - `-layout compact` or `-layout standard`, and `-sidebarCollapsed YES` or `NO`
+- `-previewEditFocus YES` opens the Focus Now task for editing; `-previewConfirmClear YES` opens the Clear prompt
 
 ## Saving your work to GitHub
 

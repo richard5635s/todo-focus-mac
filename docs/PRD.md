@@ -38,9 +38,9 @@ All mac users.
 | Collapsible sidebar | - The sidebar of lists can be collapsed and expanded with the sidebar button in the title bar |   |
 | Compact layout | - A denser layout: shorter rows, Focus Now task on one line<br>- Switched on and off with a manual toggle (not automatic by window size) |   |
 | List indicators | - Each list shows its number of open tasks<br>- The highlighted list shows a target icon in the sidebar and an "In menu bar" badge next to its title<br>- "My Tasks" shows a lock icon (cannot be renamed or deleted) |   |
-| Task "⋯" menu | - Shown when hovering a task: Edit (⌘E), Move to list ›, Delete task (⌘⌫)<br>- "Move to list" is the non-drag way to move a task to another list |   |
+| Task "⋯" menu | - Shown when hovering a task: Edit (⌘E), Move to list ›, Delete task (⌘⌫)<br>- "Move to list" is the non-drag way to move a task to another list<br>- The Focus Now task has the same actions: click its title to edit it, or right-click the card for Edit, Move to list and Delete task |   |
 | Keyboard shortcuts | - ⌘N add task, ⌘E edit task, ⌘⌫ delete task<br>- ⌃⌥T show/hide the app from anywhere (default, can be changed) |   |
-| Completed section | - Collapsible, shows the number of completed tasks<br>- Completed tasks can be unchecked, which moves them back to the list<br>- "Clear" deletes all completed tasks in that list |   |
+| Completed section | - Collapsible, shows the number of completed tasks<br>- Completed tasks can be unchecked, which moves them back to the list<br>- "Clear" asks for confirmation, then deletes all completed tasks in that list |   |
 | Dock icon | - The app has a Dock icon. Clicking it opens the window (a second way to open it besides ⌃⌥T) |   |
 | List actions | - Right-click a list in the sidebar for: Rename, Show in menu bar, Delete list<br>- Deleting a list shows a confirmation prompt first. Confirming deletes the list and all tasks in it (open and completed)<br>- "Create new list" adds an inline name field at the end of the sidebar; Return creates the list, Esc cancels |   |
 | Settings | - Opened with the gear button in the title bar<br>- Keyboard shortcut: shortcut recorder for show/hide, with a reset to ⌃⌥T<br>- Layout: Standard / Compact switch (the manual toggle)<br>- Menu bar: picker for which list is shown in the menu bar |   |
@@ -52,7 +52,7 @@ All mac users.
 
 1. The first to-do list "My Tasks" is already made.
 2. User makes the first task there by pressing on "Add task" right below the label. Enter task name, and press enter or click outside the area to confirm. Each time user adds new task, the newest task will be the highlighted one, because then next ones are deprioritized.
-3. User edits by directly selecting the task.
+3. User edits by directly selecting the task, including the Focus Now task.
 4. User deletes the task by tapping on miscellaneous button that shows when user hovers on the specific task
 5. User can drag and drop to move the order of the task in the list, or to move it to other task list.
 6. User can add a new task list by tapping on button "Create new list"
@@ -129,6 +129,8 @@ Visual spec for the screens in the Wonder file "Welcome to Wonder" (see Design r
 - 2026-11-25: Menu bar dropdown: full task title, Complete task, Quit. No "Open" item; the Dock icon and ⌃⌥T open the window.
 - 2026-11-25: Delete list: shows a confirmation prompt, and deletes all tasks in the list. (Replaces the earlier "no confirmation" decision.)
 - 2026-11-25: Completed tasks can be unchecked; "Clear" deletes all completed tasks.
+- 2026-11-25: "Clear" shows a confirmation prompt first.
+- 2026-11-25: The Focus Now task can be edited by clicking its title; right-clicking the card gives Edit, Move to list and Delete task.
 - 2026-11-25: Compact layout: manual toggle.
 - 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
 
