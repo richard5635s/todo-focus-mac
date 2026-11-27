@@ -25,16 +25,20 @@ struct TaskPanelView: View {
                 }
             }
 
+            // The Focus Now card stays put; Up next and Completed scroll together below it.
+            if let focus = list.focusTask {
+                FocusCard(task: focus, lists: lists, isEditing: editingTaskID == focus.id) {
+                    editingTaskID = $0 ? focus.id : nil
+                } onComplete: {
+                    TaskStore.setCompleted(focus, true, in: context)
+                }
+                .draggable(TaskDrag.payload(for: focus)) { DragPreview(title: focus.title) }
+                .modifier(dropTarget(before: focus))
+            }
+
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    if let focus = list.focusTask {
-                        FocusCard(task: focus, lists: lists, isEditing: editingTaskID == focus.id) {
-                            editingTaskID = $0 ? focus.id : nil
-                        } onComplete: {
-                            TaskStore.setCompleted(focus, true, in: context)
-                        }
-                        .draggable(TaskDrag.payload(for: focus)) { DragPreview(title: focus.title) }
-                        .modifier(dropTarget(before: focus))
+                    if list.focusTask != nil {
                         let upNext = Array(list.openTasks.dropFirst())
                         VStack(alignment: .leading, spacing: 2) {
                             if !upNext.isEmpty {
@@ -60,14 +64,15 @@ struct TaskPanelView: View {
                     } else {
                         EmptyStateView(listName: list.name)
                     }
+
+                    if !list.completedTasks.isEmpty {
+                        completedSection
+                    }
                 }
+                // Room for the drop line above the first row, which would otherwise be clipped.
+                .padding(.top, 4)
             }
             .scrollIndicators(.automatic)
-            .scrollClipDisabled()
-
-            if !list.completedTasks.isEmpty {
-                completedSection
-            }
         }
         .padding(.horizontal, 16)
         .padding(.top, 16)
@@ -175,27 +180,23 @@ struct TaskPanelView: View {
             .frame(height: 30)
 
             if !completedCollapsed {
-                ScrollView {
-                    VStack(spacing: 0) {
-                        ForEach(list.completedTasks) { task in
-                            HStack(spacing: 10) {
-                                CheckCircle(checked: true) {
-                                    TaskStore.setCompleted(task, false, in: context)
-                                }
-                                Text(task.title)
-                                    .font(.system(size: m.body))
-                                    .strikethrough()
-                                    .foregroundStyle(Palette.textTertiary)
-                                    .lineLimit(1)
-                                Spacer()
+                VStack(spacing: 0) {
+                    ForEach(list.completedTasks) { task in
+                        HStack(spacing: 10) {
+                            CheckCircle(checked: true) {
+                                TaskStore.setCompleted(task, false, in: context)
                             }
-                            .padding(.horizontal, 8)
-                            .frame(height: m.taskRow - 4)
+                            Text(task.title)
+                                .font(.system(size: m.body))
+                                .strikethrough()
+                                .foregroundStyle(Palette.textTertiary)
+                                .lineLimit(1)
+                            Spacer()
                         }
+                        .padding(.horizontal, 8)
+                        .frame(height: m.taskRow - 4)
                     }
                 }
-                .frame(maxHeight: m.isCompact ? 120 : 150)
-                .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -232,8 +233,8 @@ private struct AddTaskField: View {
                 }
                 .padding(.horizontal, 8)
                 .frame(height: m.isCompact ? 30 : 34)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.element))
-                .overlay(RoundedRectangle(cornerRadius: Radius.element).strokeBorder(Palette.accent, lineWidth: 1.5))
+                // Same grey field as the "Add task" button, with no border, like editing a task.
+                .background(Palette.hover, in: RoundedRectangle(cornerRadius: Radius.element))
                 .focusOnAppear($focused)
                 .onChange(of: focused) { _, isFocused in
                     if !isFocused {

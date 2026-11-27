@@ -52,7 +52,7 @@ All mac users.
 
 1. The first to-do list "My Tasks" is already made.
 2. User makes the first task there by pressing on "Add task" right below the label. Enter task name, and press enter or click outside the area to confirm. Each time user adds new task, the newest task will be the highlighted one, because then next ones are deprioritized.
-3. User edits by directly selecting the task, including the Focus Now task.
+3. User edits by directly selecting the task, including the Focus Now task. One click puts the cursor in the text, with no editing border.
 4. User deletes the task by tapping on miscellaneous button that shows when user hovers on the specific task
 5. User can drag and drop to move the order of the task in the list, or to move it to other task list.
 6. User can add a new task list by tapping on button "Create new list"
@@ -87,6 +87,8 @@ Visual spec for the screens in the Wonder file "Welcome to Wonder" (see Design r
   - The Focus Now card: the top task on a solid blue card.
   - "Up next" for the rest of the open tasks.
   - The Completed section at the bottom. Completed tasks show a filled grey check and struck-through text.
+  - Scrolling: the list title, "Add task" and the Focus Now card stay fixed. Up next and Completed scroll together below them; Completed has no scroll area of its own.
+  - The open "Add task" field and a task being edited have no border.
 
 ### 7.3 Standard and Compact sizing
 
@@ -132,6 +134,9 @@ Visual spec for the screens in the Wonder file "Welcome to Wonder" (see Design r
 - 2026-11-25: "Clear" shows a confirmation prompt first.
 - 2026-11-25: The Focus Now task can be edited by clicking its title; right-clicking the card gives Edit, Move to list and Delete task.
 - 2026-11-25: Compact layout: manual toggle.
+- 2026-11-27: Editing a task (or typing a new one) needs one click or ⌘N, with no editing border.
+- 2026-11-27: Only Up next and Completed scroll, together; the title, "Add task" and Focus Now card stay fixed.
+- 2026-11-27: The menu bar title stays at up to 28 characters on every screen. On narrow screens (such as a MacBook with a notch) macOS may hide it when the menu bar is full.
 - 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
 
 ## 12. Backlog (post-MVP)
