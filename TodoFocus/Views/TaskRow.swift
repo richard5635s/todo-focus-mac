@@ -33,10 +33,8 @@ struct TaskRow: View {
                     .focused($fieldFocused)
                     .onSubmit { commit() }
                     .onExitCommand { setEditing(false) }
-                    .onAppear {
-                        draft = task.title
-                        fieldFocused = true
-                    }
+                    .onAppear { draft = task.title }
+                    .focusOnAppear($fieldFocused, caretAtEnd: true)
                     .onChange(of: fieldFocused) { _, focused in
                         if !focused { commit() }
                     }
@@ -61,11 +59,7 @@ struct TaskRow: View {
         }
         .background(
             RoundedRectangle(cornerRadius: Radius.element)
-                .fill(isEditing ? Palette.surface : (isHovering ? Palette.hover : .clear))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: Radius.element)
-                .strokeBorder(Palette.accent, lineWidth: isEditing ? 1.5 : 0)
+                .fill(isHovering && !isEditing ? Palette.hover : .clear)
         )
         .onHover { isHovering = $0 }
     }

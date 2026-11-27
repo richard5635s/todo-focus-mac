@@ -69,7 +69,7 @@ Debug builds can start with the sample tasks from the design, kept in memory so 
 - `-sampleData YES` loads the sample lists and tasks
 - `-sampleDataEmpty YES` (with the above) leaves My Tasks with no open tasks, to see the "All done" state
 - `-layout compact` or `-layout standard`, and `-sidebarCollapsed YES` or `NO`
-- `-previewEditFocus YES` opens the Focus Now task for editing; `-previewConfirmClear YES` opens the Clear prompt
+- `-previewEditFocus YES` opens the Focus Now task for editing; `-previewConfirmClear YES` opens the Clear prompt; `-previewAddTask YES` opens the Add task field
 
 ## Saving your work to GitHub
 

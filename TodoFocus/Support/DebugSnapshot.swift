@@ -19,6 +19,12 @@ enum DebugSnapshot {
             return
         }
         frameView.cacheDisplay(in: frameView.bounds, to: rep)
+        // Which control has the cursor, so previews can check that editing starts with one click.
+        let responder = window.firstResponder
+        let typing = (responder as? NSTextView)?.isFieldEditor == true
+        let caret = (responder as? NSTextView).map { "\($0.selectedRange().location)/\($0.string.count)" } ?? "-"
+        try? "typing=\(typing) caret=\(caret)\n".write(
+            toFile: (path as NSString).deletingPathExtension + "-focus.txt", atomically: true, encoding: .utf8)
         if let data = rep.representation(using: .png, properties: [:]) {
             try? data.write(to: URL(fileURLWithPath: path))
         }

@@ -75,9 +75,10 @@ struct TaskPanelView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         #if DEBUG
         .onAppear {
-            // Debug-only launch options for previews: -previewEditFocus YES, -previewConfirmClear YES.
+            // Debug-only launch options for previews: -previewEditFocus, -previewConfirmClear, -previewAddTask (YES).
             if UserDefaults.standard.bool(forKey: "previewEditFocus") { editingTaskID = list.focusTask?.id }
             if UserDefaults.standard.bool(forKey: "previewConfirmClear") { isConfirmingClear = true }
+            if UserDefaults.standard.bool(forKey: "previewAddTask") { isAdding = true }
         }
         #endif
         .alert("Clear completed tasks?", isPresented: $isConfirmingClear) {
@@ -233,7 +234,7 @@ private struct AddTaskField: View {
                 .frame(height: m.isCompact ? 30 : 34)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.element))
                 .overlay(RoundedRectangle(cornerRadius: Radius.element).strokeBorder(Palette.accent, lineWidth: 1.5))
-                .onAppear { focused = true }
+                .focusOnAppear($focused)
                 .onChange(of: focused) { _, isFocused in
                     if !isFocused {
                         if !title.trimmingCharacters(in: .whitespaces).isEmpty { onAdd(title) }
@@ -295,7 +296,7 @@ private struct FocusCard: View {
             }
             HStack(alignment: .top, spacing: 10) {
                 CheckCircle(checked: false, size: 20, onBlue: true, action: onComplete)
-                    .padding(.top, isEditing ? 5 : 1)
+                    .padding(.top, 1)
                 if isEditing {
                     // Click the title to edit it, like any other task (PRD user flow 3).
                     TextField("Task name", text: $draft, axis: .vertical)
@@ -307,14 +308,9 @@ private struct FocusCard: View {
                         .focused($fieldFocused)
                         .onSubmit { commit() }
                         .onExitCommand { setEditing(false) }
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Color.white.opacity(0.15), in: RoundedRectangle(cornerRadius: Radius.inner))
-                        .overlay(RoundedRectangle(cornerRadius: Radius.inner).strokeBorder(Color.white, lineWidth: 1.5))
-                        .onAppear {
-                            draft = task.title
-                            fieldFocused = true
-                        }
+                        .lineSpacing(2)
+                        .onAppear { draft = task.title }
+                        .focusOnAppear($fieldFocused, caretAtEnd: true)
                         .onChange(of: fieldFocused) { _, focused in
                             if !focused { commit() }
                         }
