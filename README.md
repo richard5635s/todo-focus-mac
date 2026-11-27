@@ -60,7 +60,7 @@ xcodebuild -project TodoFocus.xcodeproj -scheme TodoFocus -destination 'platform
 - Collapsible sidebar; Standard / Compact layout switch in Settings
 - Menu bar item showing the focus task (cut at 28 characters) or "All done", with Complete task and Quit
 
-Not built yet: the About / Quit-only app menu, the Settings list picker, and the app icon.
+Not built yet: see the [backlog](docs/backlog/README.md). What changed so far: see the [changelog](docs/changelog/README.md).
 
 ### Previewing with sample data
 

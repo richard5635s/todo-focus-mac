@@ -134,12 +134,11 @@ Visual spec for the screens in the Wonder file "Welcome to Wonder" (see Design r
 - 2026-11-25: "Clear" shows a confirmation prompt first.
 - 2026-11-25: The Focus Now task can be edited by clicking its title; right-clicking the card gives Edit, Move to list and Delete task.
 - 2026-11-25: Compact layout: manual toggle.
+- 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
 - 2026-11-27: Editing a task (or typing a new one) needs one click or ⌘N, with no editing border.
 - 2026-11-27: Only Up next and Completed scroll, together; the title, "Add task" and Focus Now card stay fixed.
 - 2026-11-27: The menu bar title stays at up to 28 characters on every screen. On narrow screens (such as a MacBook with a notch) macOS may hide it when the menu bar is full.
-- 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
 
-## 12. Backlog (post-MVP)
+## 12. Backlog
 
-- Dark mode: follow the system setting.
-- Success metrics data: decide between opt-in anonymous analytics and stats shown only to the user, since storage is local only.
+Features still to build, and post-MVP ideas, are tracked in [docs/backlog](https://github.com/richard5635s/todo-focus-mac/tree/main/docs/backlog). Changes made so far are in [docs/changelog](https://github.com/richard5635s/todo-focus-mac/tree/main/docs/changelog).
