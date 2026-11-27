@@ -43,7 +43,7 @@ All mac users.
 | Completed section | - Collapsible, shows the number of completed tasks<br>- Completed tasks can be unchecked, which moves them back to the list<br>- "Clear" asks for confirmation, then deletes all completed tasks in that list |   |
 | Dock icon | - The app has a Dock icon. Clicking it opens the window (a second way to open it besides ⌃⌥T) |   |
 | List actions | - Right-click a list in the sidebar for: Rename, Show in menu bar, Delete list<br>- Deleting a list shows a confirmation prompt first. Confirming deletes the list and all tasks in it (open and completed)<br>- "Create new list" adds an inline name field at the end of the sidebar; Return creates the list, Esc cancels |   |
-| Settings | - Opened with the gear button in the title bar<br>- Keyboard shortcut: shortcut recorder for show/hide, with a reset to ⌃⌥T<br>- Layout: Standard / Compact switch (the manual toggle)<br>- Menu bar: picker for which list is shown in the menu bar |   |
+| Settings | - Opened with the gear button in the title bar<br>- Keyboard shortcut: shortcut recorder for show/hide, with a reset to ⌃⌥T<br>- Layout: Standard / Compact switch (the manual toggle) |   |
 | Empty state | - When a list has no open tasks, the task area shows "All done" with a short hint to add a task |   |
 
 ## 6. User flows
@@ -109,8 +109,8 @@ Visual spec for the screens in the Wonder file "Welcome to Wonder" (see Design r
 - Tech: Swift / SwiftUI, with SwiftData for storage
 - Data storage / sync: Done locally (no sync)
 - Font: SF Pro (the macOS system font), instead of Figtree used in the Wonder design
-- App menu: only "About Todo Focus" and "Quit Todo Focus". No File, Edit, View, Window or Help menus. Standard text-editing shortcuts (⌘C, ⌘V, ⌘X, ⌘Z, ⌘A) must still work in text fields without a visible Edit menu.
-- Design reference: Wonder file "Welcome to Wonder", Todo Focus artboards (Desktop, Top Bar, Sidebar Collapsed, Compact, Compact Collapsed, plus Menu Bar Dropdown, Empty List, List Menu, New List, Settings and Delete List Confirmation added on 2026-11-25). The original five artboards still show File / Edit / View / Window / Help and the full task title in the menu bar; the PRD (About / Quit only, 28-character limit) takes priority.
+- App menu: the standard macOS menus (File, Edit, View, Window, Help).
+- Design reference: Wonder file "Welcome to Wonder", Todo Focus artboards (Desktop, Top Bar, Sidebar Collapsed, Compact, Compact Collapsed, plus Menu Bar Dropdown, Empty List, List Menu, New List, Settings and Delete List Confirmation added on 2026-11-25). The original five artboards show the full task title in the menu bar; the PRD's 28-character limit takes priority. The Settings artboard shows a menu bar list picker, which is not built (see the decisions log).
 
 ## 9. Success metrics
 
@@ -137,6 +137,8 @@ Visual spec for the screens in the Wonder file "Welcome to Wonder" (see Design r
 - 2026-11-25: Missing designs (empty states, Settings, create / rename / delete list, menu bar dropdown) inferred from the existing Wonder designs and added as five new artboards.
 - 2026-11-27: Editing a task (or typing a new one) needs one click or ⌘N, with no editing border.
 - 2026-11-27: Only Up next and Completed scroll, together; the title, "Add task" and Focus Now card stay fixed.
+- 2026-11-27: Keep the standard macOS app menus instead of only About and Quit.
+- 2026-11-27: No menu bar list picker in Settings; the list is chosen by right-clicking it and picking "Show in menu bar".
 - 2026-11-27: The menu bar title stays at up to 28 characters on every screen. On narrow screens (such as a MacBook with a notch) macOS may hide it when the menu bar is full.
 
 ## 12. Backlog
