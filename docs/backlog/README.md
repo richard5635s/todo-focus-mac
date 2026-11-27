@@ -6,8 +6,6 @@ What the app should do is defined in the [PRD](../PRD.md). This list is what's s
 
 ## Next up (in the PRD, not built yet)
 
-- [ ] **App menu with only About and Quit.** Remove File, Edit, View, Window and Help, but keep copy, paste and undo working in text fields. Also frees menu bar space while Todo Focus is in front.
-- [ ] **List picker in Settings.** Choose which list shows in the menu bar from Settings, as in the design. (Right-clicking a list already does this.)
 - [ ] **App icon.** Design a logo mark for the Dock and title bar. Open question in the PRD.
 
 ## Later (after the MVP)
