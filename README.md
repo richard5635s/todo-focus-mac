@@ -37,6 +37,8 @@ On smaller screens, especially MacBooks with a notch, macOS hides menu bar items
 2. Drag **Todo Focus** into **Applications**.
 3. The first time you open it, macOS says it can't check the app for malicious software, because the app isn't notarized by Apple. Click **Done**, go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Todo Focus. You only need to do this once.
 
+Todo Focus is an early version. It's free to try, but use it at your own risk: it may have bugs, and there's no warranty.
+
 ## Requirements
 
 - macOS 14 Sonoma or later
@@ -54,6 +56,6 @@ For bugs, it helps to include:
 
 You can see what's planned in the [backlog](docs/backlog/README.md) and what has changed in the [changelog](docs/changelog/README.md).
 
-## Build it yourself
+## Source code
 
-Todo Focus is written in SwiftUI. To build it from source or work on it, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+Todo Focus is written in SwiftUI. To build it from source, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
