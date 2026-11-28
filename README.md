@@ -1,82 +1,59 @@
-# Todo Focus (macOS)
+# Todo Focus
 
-A focused to-do app for macOS.
+**A to-do app for Mac that keeps the one task you should be doing right now in your menu bar.**
 
-> **Status:** Main window built to the Wonder design. Some features are still to come (see below). Requirements are in [`docs/PRD.md`](docs/PRD.md).
+[Download the latest version](https://github.com/richard5635s/todo-focus-mac/releases/latest) · free · macOS 14 or later
+
+![Todo Focus: the Focus Now task on a blue card, with Up next and Completed below](docs/previews/preview-standard.png)
+
+## What it is
+
+Most to-do apps show you everything at once, and a long list makes it easy to lose track of what matters now. Todo Focus picks **one task** for you to focus on:
+
+- **Focus Now.** The top task of your list sits on its own blue card. Everything else waits under *Up next*.
+- **Always in sight.** That same task appears in the **macOS menu bar**, so you can see it over whatever app you're working in. Click it to mark it done, and the next task steps up.
+- **Newest goes first.** A new task goes to the top and becomes your focus, on the idea that what just came up is usually what needs doing. Drag tasks to change the order.
+
+It also has:
+
+- Several lists (Work, Groceries…), and you choose which list shows in the menu bar
+- Drag and drop to reorder tasks or move them to another list
+- **⌃⌥T** from anywhere to show or hide the app (you can change it in Settings)
+- A Completed section where you can uncheck tasks or clear them all
+- Standard and Compact layouts
+
+Your tasks stay on your Mac. There's no account and nothing is sent anywhere.
+
+### Keep your focus task visible in the menu bar
+
+On smaller screens, especially MacBooks with a notch, macOS hides menu bar items that don't fit, without any warning. If your focus task doesn't show:
+
+1. **Move it to the right.** Hold **⌘** and drag the Todo Focus item next to the Control Center icon. macOS hides items from the left first, and it remembers where you put it.
+2. **Make room.** Turn off menu bar items you don't need in **System Settings → Menu Bar**.
+
+## Install
+
+1. Download **TodoFocus-x.y.z.dmg** from the [latest release](https://github.com/richard5635s/todo-focus-mac/releases/latest) and open it.
+2. Drag **Todo Focus** into **Applications**.
+3. The first time you open it, macOS says it can't check the app for malicious software, because the app isn't notarized by Apple. Click **Done**, go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Todo Focus. You only need to do this once.
 
 ## Requirements
 
-- macOS 14 (Sonoma) or later
-- Xcode 26 or later
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
-- Swift package (fetched by Xcode automatically): [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) for the global shortcut
+- macOS 14 Sonoma or later
+- A Mac with Apple Silicon or an Intel processor
 
-## Open and run
+## Feedback
 
-The Xcode project is generated from `project.yml`. After adding, removing or renaming files, regenerate it:
+Found a bug, or have an idea? [Open an issue](https://github.com/richard5635s/todo-focus-mac/issues/new) on GitHub.
 
-```bash
-xcodegen generate
-```
+For bugs, it helps to include:
 
-Then open `TodoFocus.xcodeproj` in Xcode and press ⌘R to run, or ⌘U to run the tests.
+- your macOS version and the Todo Focus version (Todo Focus → About Todo Focus)
+- what you did, what you expected, and what happened instead
+- a screenshot, if it shows the problem
 
-From the terminal:
+You can see what's planned in the [backlog](docs/backlog/README.md) and what has changed in the [changelog](docs/changelog/README.md).
 
-```bash
-xcodebuild -project TodoFocus.xcodeproj -scheme TodoFocus -destination 'platform=macOS' test
-```
+## Build it yourself
 
-## Repository layout
-
-```
-.
-├── project.yml              # XcodeGen config (source of truth for the Xcode project)
-├── TodoFocus.xcodeproj      # Generated from project.yml; don't edit by hand
-├── TodoFocus/
-│   ├── App/                 # App entry point and scenes (window, menu bar, Settings)
-│   ├── Models/              # SwiftData models (TaskList, TaskItem) and TaskStore actions
-│   ├── Views/               # SwiftUI views
-│   ├── Support/             # Helpers, e.g. the 28-character menu bar title
-│   └── Resources/           # Asset catalog, entitlements
-├── TodoFocusTests/          # Unit tests (Swift Testing)
-└── docs/
-    └── PRD.md               # Product requirements document
-```
-
-## What works so far
-
-![Main window, Standard layout](docs/previews/preview-standard.png)
-
-- Main window built to the Wonder design: title bar, lists sidebar, Focus Now card, Up next, Completed
-- "My Tasks" list created on first launch; data stored locally with SwiftData
-- Add tasks (newest goes to the top and becomes Focus Now), check / uncheck, click any task (including Focus Now) to edit it
-- Hover a task for the "⋯" menu: Edit, Move to list, Delete task
-- Drag and drop: drag a task (or the Focus Now card) to reorder it, or onto a list in the sidebar to move it there
-- Lists: create inline, right-click to Rename, Show in menu bar, or Delete (with confirmation; deletes its tasks)
-- Completed section: collapse / expand, Clear (with confirmation)
-- Global ⌃⌥T shortcut shows / hides the app from anywhere; change or reset it in Settings
-- Clicking the Dock icon reopens the window after it was closed
-- Collapsible sidebar; Standard / Compact layout switch in Settings
-- Menu bar item showing the focus task (cut at 28 characters) or "All done", with Complete task and Quit
-
-Not built yet: see the [backlog](docs/backlog/README.md). What changed so far: see the [changelog](docs/changelog/README.md).
-
-### Previewing with sample data
-
-Debug builds can start with the sample tasks from the design, kept in memory so your real tasks are untouched. In Xcode, add these to Product → Scheme → Edit Scheme → Run → Arguments, or pass them on the command line:
-
-- `-sampleData YES` loads the sample lists and tasks
-- `-sampleDataEmpty YES` (with the above) leaves My Tasks with no open tasks, to see the "All done" state
-- `-layout compact` or `-layout standard`, and `-sidebarCollapsed YES` or `NO`
-- `-previewEditFocus YES` opens the Focus Now task for editing; `-previewConfirmClear YES` opens the Clear prompt; `-previewAddTask YES` opens the Add task field
-
-## Saving your work to GitHub
-
-After making changes:
-
-```bash
-git add -A
-git commit -m "Describe what changed"
-git push
-```
+Todo Focus is written in SwiftUI. To build it from source or work on it, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
