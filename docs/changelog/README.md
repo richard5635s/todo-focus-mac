@@ -4,7 +4,13 @@ What changed in Todo Focus, newest first. Add a line under **Unreleased** whenev
 
 Group lines under **Added**, **Changed**, **Fixed** or **Removed**.
 
-## Unreleased (0.1.0)
+## Unreleased
+
+Nothing yet.
+
+## 0.1.0 — 2026-11-28
+
+First release. [Download](https://github.com/richard5635s/todo-focus-mac/releases/tag/v0.1.0)
 
 ### Changed — 2026-11-27
 - The list title, Add task and the Focus Now card stay fixed. Up next and Completed scroll together below them; Completed no longer has its own scroll area.
