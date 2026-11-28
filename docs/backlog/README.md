@@ -12,6 +12,8 @@ What the app should do is defined in the [PRD](../PRD.md). This list is what's s
 
 - [ ] **Dark mode.** Follow the system setting.
 - [ ] **Success metrics data.** Decide between opt-in anonymous analytics and stats shown only to the user, since everything is stored on the Mac.
+- [ ] **List icons.** Let people choose or change the icon of each list in the sidebar (for example from a set of Lucide icons). Requested 2026-11-28.
+- [ ] **Task dates.** Add a date to a task, and change or remove it later. Still to decide: whether a date affects the order or the Focus Now task, and how it shows in the row and the menu bar. Requested 2026-11-28.
 
 ## Ideas (not decided)
 
